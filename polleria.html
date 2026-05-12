@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pollería Emy | Servicio a Domicilio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background:#f8f8f8;
+      color:#333;
+      overflow-x:hidden;
+    }
+
+    /* NAVBAR */
+
+    nav{
+      width:100%;
+      position:fixed;
+      top:0;
+      left:0;
+      z-index:1000;
+      background:rgba(0,0,0,0.85);
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:15px 8%;
+      backdrop-filter:blur(5px);
+    }
+
+    .logo{
+      color:#ffcc00;
+      font-size:1.9rem;
+      font-weight:700;
+    }
+
+    nav ul{
+      display:flex;
+      gap:25px;
+      list-style:none;
+    }
+
+    nav ul li a{
+      color:white;
+      text-decoration:none;
+      font-weight:500;
+      transition:0.3s;
+    }
+
+    nav ul li a:hover{
+      color:#ffcc00;
+    }
+
+    /* HERO */
+
+    header{
+      height:100vh;
+      background:
+      linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)),
+      url('https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?q=80&w=1600&auto=format&fit=crop') center/cover;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      color:white;
+      padding:20px;
+    }
+
+    .hero{
+      max-width:900px;
+      animation:fadeIn 1.2s ease;
+    }
+
+    .hero h1{
+      font-size:4.5rem;
+      color:#ffcc00;
+      margin-bottom:15px;
+    }
+
+    .hero p{
+      font-size:1.2rem;
+      margin-bottom:30px;
+      line-height:1.8;
+    }
+
+    .btn{
+      display:inline-block;
+      padding:15px 35px;
+      background:#ff3c00;
+      color:white;
+      text-decoration:none;
+      border-radius:50px;
+      font-weight:600;
+      transition:0.3s;
+      margin:10px;
+    }
+
+    .btn:hover{
+      background:#d92f00;
+      transform:translateY(-3px);
+    }
+
+    .btn2{
+      background:#25D366;
+    }
+
+    .btn2:hover{
+      background:#1fb455;
+    }
+
+    /* GENERAL */
+
+    section{
+      padding:90px 8%;
+    }
+
+    .titulo{
+      text-align:center;
+      margin-bottom:50px;
+    }
+
+    .titulo h2{
+      font-size:2.8rem;
+      color:#ff3c00;
+      margin-bottom:10px;
+    }
+
+    .titulo p{
+      color:#666;
+    }
+
+    /* PRODUCTOS */
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:30px;
+    }
+
+    .card{
+      background:white;
+      border-radius:20px;
+      overflow:hidden;
+      box-shadow:0 10px 20px rgba(0,0,0,0.1);
+      transition:0.4s;
+    }
+
+    .card:hover{
+      transform:translateY(-10px);
+    }
+
+    .card img{
+      width:100%;
+      height:230px;
+      object-fit:cover;
+    }
+
+    .card-content{
+      padding:25px;
+    }
+
+    .card-content h3{
+      color:#ff3c00;
+      margin-bottom:10px;
+      font-size:1.4rem;
+    }
+
+    /* SERVICIOS */
+
+    .servicios{
+      background:#fff3ee;
+    }
+
+    .servicios-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:25px;
+    }
+
+    .servicio{
+      background:white;
+      padding:35px 25px;
+      border-radius:20px;
+      text-align:center;
+      box-shadow:0 5px 15px rgba(0,0,0,0.1);
+      transition:0.3s;
+    }
+
+    .servicio:hover{
+      transform:scale(1.04);
+    }
+
+    .servicio h3{
+      margin:15px 0;
+      color:#ff3c00;
+    }
+
+    .icono{
+      font-size:3rem;
+    }
+
+    /* TRANSFERENCIA */
+
+    .transferencia{
+      background:#111;
+      color:white;
+      text-align:center;
+      border-radius:25px;
+      padding:50px 30px;
+    }
+
+    .transferencia h2{
+      color:#ffcc00;
+      margin-bottom:20px;
+      font-size:2.5rem;
+    }
+
+    .numero{
+      background:white;
+      color:#111;
+      display:inline-block;
+      padding:15px 25px;
+      border-radius:15px;
+      margin-top:20px;
+      font-size:1.2rem;
+      font-weight:700;
+      user-select:all;
+      cursor:pointer;
+    }
+
+    /* CONTACTO */
+
+    .contacto{
+      background:#222;
+      color:white;
+      text-align:center;
+    }
+
+    .contacto p{
+      margin:15px 0;
+      font-size:1.1rem;
+    }
+
+    /* FOOTER */
+
+    footer{
+      background:#111;
+      color:white;
+      text-align:center;
+      padding:20px;
+    }
+
+    /* ANIMACION */
+
+    @keyframes fadeIn{
+      from{
+        opacity:0;
+        transform:translateY(30px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:768px){
+
+      nav{
+        flex-direction:column;
+        gap:15px;
+      }
+
+      nav ul{
+        flex-wrap:wrap;
+        justify-content:center;
+      }
+
+      .hero h1{
+        font-size:3rem;
+      }
+
+      .hero p{
+        font-size:1rem;
+      }
+
+      .titulo h2{
+        font-size:2rem;
+      }
+
+      section{
+        padding:70px 5%;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+
+  <nav>
+
+    <div class="logo">🐔 Pollería Emy</div>
+
+    <ul>
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#productos">Productos</a></li>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#transferencia">Transferencia</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+
+  </nav>
+
+  <!-- HERO -->
+
+  <header id="inicio">
+
+    <div class="hero">
+
+      <h1>Pollería y Carnicería Emy</h1>
+
+      <p>
+        Carne fresca, pollo de calidad y servicio a domicilio GRATIS 🚚.
+        También conseguimos productos extra para tu comida y te los llevamos
+        hasta la puerta de tu casa.
+      </p>
+
+      <a href="https://wa.me/527731231178" class="btn">
+        📲 Hacer Pedido
+      </a>
+
+      <a href="#transferencia" class="btn btn2">
+        💳 Pago por Transferencia
+      </a>
+
+    </div>
+
+  </header>
+
+  <!-- PRODUCTOS -->
+
+  <section id="productos">
+
+    <div class="titulo">
+      <h2>Nuestros Productos</h2>
+      <p>Siempre frescos y de la mejor calidad</p>
+    </div>
+
+    <div class="cards">
+
+      <div class="card">
+
+        <img src="https://images.unsplash.com/photo-1604503468506-a8da13d82791?q=80&w=1200&auto=format&fit=crop" alt="Pollo Fresco">
+
+        <div class="card-content">
+
+          <h3>🐔 Pollo Fresco</h3>
+
+          <p>
+            Pollo fresco y seleccionado diariamente para llevar
+            el mejor sabor a tu mesa.
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="card">
+
+        <img src="https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?q=80&w=1200&auto=format&fit=crop" alt="Carne de Res">
+
+        <div class="card-content">
+
+          <h3>🥩 Carne de Res</h3>
+
+          <p>
+            Cortes frescos y de calidad para asados,
+            comidas familiares y cualquier ocasión.
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="card">
+
+        <img src="https://images.unsplash.com/photo-1603048297172-c92544798d5a?q=80&w=1200&auto=format&fit=crop" alt="Productos Extra">
+
+        <div class="card-content">
+
+          <h3>🛒 Productos Extra</h3>
+
+          <p>
+            ¿Necesitas tortillas, refrescos o algo más?
+            Nosotros también lo conseguimos por ti.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- SERVICIOS -->
+
+  <section class="servicios" id="servicios">
+
+    <div class="titulo">
+      <h2>¿Qué Ofrecemos?</h2>
+      <p>Servicio rápido, confiable y personalizado</p>
+    </div>
+
+    <div class="servicios-grid">
+
+      <div class="servicio">
+
+        <div class="icono">🚚</div>
+
+        <h3>Entrega Gratis</h3>
+
+        <p>
+          Todos nuestros pedidos cuentan con entrega
+          a domicilio sin costo extra.
+        </p>
+
+      </div>
+
+      <div class="servicio">
+
+        <div class="icono">🥩</div>
+
+        <h3>Calidad Garantizada</h3>
+
+        <p>
+          Productos frescos y cuidadosamente seleccionados todos los días.
+        </p>
+
+      </div>
+
+      <div class="servicio">
+
+        <div class="icono">🛍️</div>
+
+        <h3>Servicio Personalizado</h3>
+
+        <p>
+          Si necesitas algo adicional para tu comida,
+          nosotros te ayudamos a conseguirlo.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- TRANSFERENCIA -->
+
+  <section id="transferencia">
+
+    <div class="transferencia">
+
+      <h2>💳 Pago por Transferencia</h2>
+
+      <p>
+        También aceptamos pagos por transferencia bancaria.
+        Puedes copiar el número fácilmente:
+      </p>
+
+      <div class="numero" onclick="copiarNumero()">
+        4027660007661533
+      </div>
+
+      <p style="margin-top:20px;">
+        👉 Toca el número para copiarlo automáticamente.
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- CONTACTO -->
+
+  <section class="contacto" id="contacto">
+
+    <div class="titulo">
+      <h2 style="color:white;">Contáctanos</h2>
+    </div>
+
+    <p>📍 Servicio a domicilio en tu zona</p>
+
+    <p>📞 Teléfono: +52 773 123 1178</p>
+
+    <p>📱 Pedidos por WhatsApp</p>
+
+    <p>⏰ Atención todos los días</p>
+
+    <br>
+
+    <a href="https://wa.me/527731231178" class="btn">
+      📲 Enviar WhatsApp
+    </a>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <p>
+      © 2026 Pollería Emy | Todos los derechos reservados
+    </p>
+
+  </footer>
+
+  <!-- SCRIPT -->
+
+  <script>
+
+    function copiarNumero(){
+
+      const numero = "4027660007661533";
+
+      navigator.clipboard.writeText(numero);
+
+      alert("Número copiado: " + numero);
+
+    }
+
+  </script>
+
+</body>
+</html>
